@@ -1,0 +1,53 @@
+<div class="payment-container">
+    <h2>💳 Payments Management</h2>
+  
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <input type="number" [(ngModel)]="day" placeholder="Day (1-31)" />
+      <input type="number" [(ngModel)]="month" placeholder="Month (1-12)" />
+      <input type="number" [(ngModel)]="year" placeholder="Year (e.g. 2025)" />
+      <button (click)="filterPayments()">Filter</button>
+      <button class="reset-btn" (click)="loadAllPayments()">Reset</button>
+    </div>
+  
+    <div *ngIf="loading" class="loading">Loading payments...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+  
+    <!-- Payments Table -->
+    <div class="table-wrapper" *ngIf="filteredPayments.length">
+      <table class="payment-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filteredPayments">
+            <td>{{ p.paymentId }}</td>
+            <td>{{ p.userId }}</td>
+            <td>₹{{ p.amount }}</td>
+            <td>{{ p.paidAt | date:'medium' }}</td>
+            <td>
+              <span [class.success]="p.isSuccessful"
+                    [class.pending]="!p.isSuccessful">
+                {{ p.isSuccessful ? 'Completed' : 'Pending' }}
+              </span>
+            </td>
+            <td>
+              <button class="delete-btn" (click)="deletePayment(p.paymentId)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <p *ngIf="!loading && !filteredPayments.length" class="no-data">
+      No payments found.
+    </p>
+  </div>
+  

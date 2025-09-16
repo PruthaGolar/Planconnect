@@ -1,0 +1,93 @@
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #1a237e, #3949ab, #6a1b9a); /* Deep blue → Indigo → Purple */
+  padding: 12px 30px;
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+
+/* Logo/Brand */
+.navbar .logo {
+  color: white;
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.navbar .logo:hover {
+  color: #ffe082;
+}
+
+/* Right side buttons */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* General nav button */
+.nav-btn {
+  background: white;
+  color: #007bff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.nav-btn:hover {
+  background: #f0f8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Cart button specific */
+.cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.cart-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Badge for cart count */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #ff4757;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Logout button styled differently */
+.logout {
+  background: #dc3545;
+  color: white;
+}
+
+.logout:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+}

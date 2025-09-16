@@ -1,0 +1,155 @@
+/* src/app/userdashboard/cart/cart.component.css */
+
+/* Container & Layout */
+.cart-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.cart-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #007bff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.back-btn:hover {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+/* Section Titles */
+.section {
+  margin-top: 2rem;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #34495e;
+  border-left: 4px solid #007bff;
+  padding-left: 0.6rem;
+}
+
+/* Booking Card */
+.booking-card {
+  position: relative;
+  background: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.booking-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Booking Details */
+.booking-body p {
+  margin: 0.4rem 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+.booking-body strong {
+  color: #2c3e50;
+}
+
+/* Remove Button */
+.remove-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #fff;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.remove-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Subtotal */
+.subtotal {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 1.2rem;
+  color: #2c3e50;
+  font-size: 1.05rem;
+}
+
+/* Empty State */
+.empty-message {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  font-size: 1rem;
+  padding: 2rem 0;
+}
+
+/* Grand Total & Pay Button */
+.grand-total {
+  text-align: right;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed #ddd;
+}
+
+.grand-total h3 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #1a252f;
+}
+
+.pay-btn {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 91, 187, 0.3);
+}
+.pay-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.pay-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #0056b3, #00408d);
+}

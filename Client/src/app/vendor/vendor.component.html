@@ -1,0 +1,58 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <a routerLink="/" class="logo">PlanConnect</a>
+  </div>
+
+  <div class="navbar-right">
+    <button class="nav-btn" (click)="goBack()">Back</button>
+     <!-- Cart Button with Item Count Badge -->
+     <button class="nav-btn cart-btn" routerLink="/cart">
+      <span class="cart-label">Cart</span>
+      <!-- <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span> -->
+    </button>
+      <!-- <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span> -->
+<button class="nav-btn logout" (click)="logout()">Logout</button>
+
+   
+  </div>
+</nav>
+
+
+<div class="vendor-container">
+  <h2>Vendors for  “{{ eventName }}”</h2>
+
+  <div *ngIf="vendors.length; else noVendors">
+    <div *ngFor="let vendor of vendors" class="vendor-card">
+      <h3>{{ vendor.name }}</h3>
+      <p><strong>Description:</strong> {{ vendor.description }}</p>
+      <p><strong>Contact:</strong> {{ vendor.contactInfo }}</p>
+      <p><strong>Location:</strong> {{ vendor.location }}</p>
+
+      <button (click)="viewServices(vendor)" class="nav-btn">View Services</button>
+      <div *ngIf="selectedVendor?.vendorId === vendor.vendorId">
+        <h4>Services</h4>
+
+        <div *ngIf="selectedVendorServices.length; else noServices">
+          <div *ngFor="let service of selectedVendorServices" class="service-card">
+            <h5>{{ service.serviceName }}</h5>
+            <p>{{ service.serviceDescription }}</p>
+            <p><strong>Price:</strong> ₹{{ service.price }}</p>
+            <label>
+              <input type="checkbox" [(ngModel)]="service.selected" />
+              Select Service
+            </label>
+          </div>
+          <button (click)="addToCart(vendor)" class="nav-btn">
+            Add Selected Services to Cart
+          </button>
+        </div>
+        <ng-template #noServices>
+          <p>No services available for this vendor.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+  <ng-template #noVendors>
+    <p>No vendors found for this event.</p>
+  </ng-template>
+</div>

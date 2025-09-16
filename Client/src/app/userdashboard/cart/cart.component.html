@@ -1,0 +1,82 @@
+<!-- src/app/userdashboard/cart/cart.component.html -->
+
+<div class="cart-container">
+
+  <!-- Header -->
+  <div class="cart-header">
+    <h2 class="cart-title">🛒 Your Bookings</h2>
+    <button class="back-btn" (click)="returnToBooking()">
+      ← Back to Booking
+    </button>
+  </div>
+
+  <!-- Booking List -->
+  <section class="section bookings"
+           *ngIf="bookings.length > 0; else noBookings">
+    <h3 class="section-title">Your Bookings</h3>
+
+    <div *ngFor="let booking of bookings" class="booking-card">
+
+      <!-- Booking Header -->
+      <!-- <div class="booking-header">
+        <span class="booking-id">#{{ booking.bookingId }}</span>
+        <span class="booking-status">{{ booking.bookingStatus }}</span>
+      </div> -->
+
+      <!-- Booking Details -->
+      <div class="booking-body">
+        <p>
+          <strong>Category:</strong>
+          {{ booking.eventCategory?.name }}
+        </p>
+        <p>
+          <strong>Vendor:</strong>
+          {{ booking.vendor?.name }}
+        </p>
+        
+        <p>
+          <strong>Expected Amount:</strong>
+          ₹{{ booking.expectedAmount }}
+        </p>
+        <p>
+          <strong>Booked On:</strong>
+          {{ booking.bookingDate }}
+        </p>
+      </div>
+
+      <!-- Remove Button -->
+      <div class="booking-actions">
+        <button
+          class="remove-btn"
+          type="button"
+          (click)="removeBooking(booking)">
+          ❌ Remove
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Subtotal -->
+    <p class="subtotal">
+      Total Expected Amount:
+      <span>₹{{ getBookingsTotal() }}</span>
+    </p>
+  </section>
+
+  <ng-template #noBookings>
+    <p class="empty-message">You have no bookings yet.</p>
+  </ng-template>
+
+  <hr />
+
+  <!-- Grand Total & Payment -->
+  <div class="grand-total">
+    <h3>Grand Total: ₹{{ getBookingsTotal() }}</h3>
+    <button class="pay-btn"
+            (click)="goToPayments()"
+            [disabled]="getBookingsTotal() === 0">
+      💳 Go to Payments
+    </button>
+  </div>
+
+</div>
